@@ -161,6 +161,11 @@ if run_btn:
             st.session_state.generated_products = []
             for i in range(len(clusters)):
                 st.session_state.generated_products.append(run_swarm_pipeline(clusters[i]))
+                
+                # THE RATE LIMIT FIX: Pause for 10 seconds between concepts
+                if i < len(clusters) - 1: # Don't sleep after the very last concept is generated
+                    time.sleep(10)
+                    
             st.success("Pipeline Execution Complete!")
 
 # --- RESULTS DISPLAY ---
