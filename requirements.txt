@@ -1,0 +1,8 @@
+streamlit
+supabase
+google-genai
+scikit-learn
+numpy
+python-dotenv
+requests
+pandas
